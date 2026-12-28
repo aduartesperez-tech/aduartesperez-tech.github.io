@@ -91,6 +91,12 @@ section > h2 { font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 750; line
 .detalle img { display: block; width: 100%; height: auto; border-radius: 2px; }
 .detalle a, .contacto a { font-weight: 650; color: var(--placa); }
 
+#areas { background: #E3EFF0; margin-top: clamp(2.5rem, 6vw, 4.5rem); padding-block: clamp(3rem, 6vw, 5rem); }
+#areas dl { margin: 1.75rem 0 0; display: grid; gap: 1.25rem; }
+#areas dl > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: .25rem clamp(1.5rem, 5vw, 5rem); align-items: baseline; }
+#areas dt { font-size: 1.1875rem; font-weight: 700; font-stretch: 112%; }
+#areas dd { margin: 0; max-width: 62ch; }
+
 .modos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 2rem; }
 .modos h3 { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; font-stretch: 112%; }
 .modos p { margin-top: .5rem; max-width: 44ch; }
@@ -104,7 +110,7 @@ footer { padding: clamp(3.5rem, 8vw, 6rem) var(--margen) 2rem; color: var(--tint
   .fila { grid-template-columns: 2.2rem repeat(8, 1fr); }
   .celda:nth-child(n+10) { display: none; }
   .celda { height: 32px; }
-  .proyecto { grid-template-columns: 1fr; }
+  .proyecto, #areas dl > div { grid-template-columns: 1fr; }
   .menu .marca { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -116,6 +122,7 @@ footer { padding: clamp(3.5rem, 8vw, 6rem) var(--margen) 2rem; color: var(--tint
     <a class="marca" href="#" id="marca"></a>
     <a href="#sobre-mi" data-seccion="sobre-mi">Sobre mí</a>
     <a href="#proyectos" data-seccion="proyectos">Proyectos</a>
+    <a href="#areas" data-seccion="areas">Áreas</a>
     <a href="#como-trabajo" data-seccion="como-trabajo">Cómo trabajo</a>
     <a href="#contacto" data-seccion="contacto">Contacto</a>
   </nav>
@@ -137,6 +144,7 @@ footer { padding: clamp(3.5rem, 8vw, 6rem) var(--margen) 2rem; color: var(--tint
 <main>
   <section id="sobre-mi" hidden><h2>Sobre mí</h2><div class="parrafos"></div></section>
   <section id="proyectos" hidden><h2>Proyectos</h2><div class="lista"></div></section>
+  <section id="areas" hidden><h2>Áreas de trabajo e interés</h2><dl></dl></section>
   <section id="como-trabajo" hidden><h2>Cómo trabajo</h2><div class="modos"></div></section>
   <section id="contacto" hidden><h2>Contacto</h2><ul class="contacto"></ul></section>
 </main>
@@ -194,6 +202,12 @@ seccion("proyectos", C.proyectos.map((p) => {
   }
   art.append(cabeza, detalle);
   return art;
+}));
+
+seccion("areas", (C.areas ?? []).map((a) => {
+  const d = crear("div");
+  d.append(crear("dt", a.nombre), crear("dd", a.texto));
+  return d;
 }));
 
 seccion("como-trabajo", C.comoTrabajo.map((m) => {
