@@ -7,8 +7,12 @@ const CONTENIDO = {
   presentacion:
     "Soy Eydrian. Hago proyectos de electrónica y software, y aquí están los principales.",
 
-  // Información más larga sobre ti. Cada texto entre comillas es un párrafo.
-  sobreMi: [],
+  // Cada texto entre comillas es un párrafo.
+  sobreMi: [
+    "Me gusta probar, entender y construir tecnología. Combino programación, inteligencia artificial, infraestructura y seguridad, y me interesa tanto cómo funciona cada cosa por dentro como para qué sirve en la vida real.",
+    "En inteligencia artificial ejecuto modelos en mi propio equipo y construyo sistemas que los combinan con voz, imágenes y otras aplicaciones.",
+    "Mi objetivo es desarrollar tecnología, compartir lo que aprendo y acercar la IA a necesidades reales.",
+  ],
 
   // Cada proyecto también acepta: reto, solucion, imagen ("img/foto.jpg") y enlace ("https://...").
   proyectos: [
@@ -50,6 +54,31 @@ const CONTENIDO = {
     },
   ],
 
+  areas: [
+    {
+      nombre: "Inteligencia artificial",
+      texto:
+        "Modelos de lenguaje, también en ejecución local, procesamiento de texto, reconocimiento de voz y generación de imágenes.",
+    },
+    {
+      nombre: "Ingeniería de software",
+      texto: "Aplicaciones web, frontend y backend, integración de API y automatización.",
+    },
+    {
+      nombre: "Ciberseguridad",
+      texto:
+        "Análisis de vulnerabilidades, reconocimiento de redes, evaluación de riesgos y auditorías técnicas.",
+    },
+    {
+      nombre: "Infraestructura y servidores",
+      texto: "Linux, virtualización, Docker, servicios web, redes privadas y despliegue de aplicaciones.",
+    },
+    {
+      nombre: "Hardware",
+      texto: "Ensamblaje, diagnóstico, mantenimiento y optimización de equipos.",
+    },
+  ],
+
   comoTrabajo: [
     {
       titulo: "No reinvento el agua tibia",
@@ -63,6 +92,19 @@ const CONTENIDO = {
     {
       titulo: "Busco la causa del error",
       texto: "Quiero saber por qué falló, para arreglarlo una sola vez.",
+    },
+    {
+      titulo: "Entiendo antes de adaptar",
+      texto: "Voy a los fundamentos de una tecnología para poder cambiarla y aprovecharla mejor.",
+    },
+    {
+      titulo: "Prefiero lo abierto y lo propio",
+      texto:
+        "Me inclino por el código abierto y por sistemas que corren en infraestructura propia, sin depender tanto de otras plataformas.",
+    },
+    {
+      titulo: "Comparto lo que aprendo",
+      texto: "Me interesa enseñar inteligencia artificial, programación y seguridad informática.",
     },
   ],
 
