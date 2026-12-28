@@ -3,14 +3,69 @@
 
 const CONTENIDO = {
   nombre: "Eydrian",
-  titular: "Programo placas, juegos y herramientas de IA.",
+  titular: "Programo bots, asistentes de IA y placas.",
   presentacion:
-    "Soy Eydrian. Hago proyectos personales de electrónica y software, y aquí muestro algunos y cómo los resolví.",
+    "Soy Eydrian. Hago proyectos de electrónica y software, y aquí muestro algunos y cómo los resolví.",
 
   // Información más larga sobre ti. Cada texto entre comillas es un párrafo.
   sobreMi: [],
 
   proyectos: [
+    {
+      nombre: "Isabelle 5",
+      tecnologias: ["Node.js", "OpenAI", "WhatsApp", "SQLite"],
+      descripcion:
+        "Una plataforma para crear bots de WhatsApp con IA desde un panel web, sin programar. Cada bot puede tomar pedidos, dar citas, leer comprobantes y enviar recordatorios.",
+      reto: "La gente escribe varios mensajes seguidos, y el bot contestaba uno sin haber visto el anterior.",
+      solucion:
+        "Cada persona tiene su propia fila: sus mensajes se atienden en orden, mientras las demás conversaciones siguen en paralelo. El proyecto tiene 343 pruebas automáticas.",
+      imagen: "", // por ejemplo "img/isabelle.jpg"
+      enlace: "", // por ejemplo "https://github.com/usuario/proyecto"
+    },
+    {
+      nombre: "Listener",
+      tecnologias: ["Python", "FastAPI", "Whisper", "WebSocket"],
+      descripcion:
+        "Transcribe reuniones en vivo desde el navegador y procesa el audio en un servidor propio, sin enviarlo a la nube.",
+      reto: "Whisper no está hecho para transcribir en vivo: repetir el mismo audio gasta procesador y hace parpadear el texto.",
+      solucion:
+        "Un detector de voz corta el audio en frases y cada una se transcribe una sola vez. Al terminar, un modelo más grande repasa toda la grabación para el acta final.",
+      imagen: "",
+      enlace: "",
+    },
+    {
+      nombre: "Alice",
+      tecnologias: ["Python", "LM Studio", "Whisper", "MediaPipe"],
+      descripcion:
+        "Un asistente de IA modular que corre en mi computadora, con voz, visión por cámara y memoria entre sesiones.",
+      reto: "Quería agregar capacidades nuevas sin tener que cambiar el resto del sistema.",
+      solucion:
+        "Los módulos solo se comunican por eventos, y cada capacidad es una carpeta que Alice descubre al arrancar. Si el modelo de IA no está disponible, sigue respondiendo con los datos en crudo.",
+      imagen: "",
+      enlace: "",
+    },
+    {
+      nombre: "Softia",
+      tecnologias: ["Node.js", "Express", "MySQL", "OpenAI"],
+      descripcion:
+        "Un chat web con IA que tiene cuentas de usuario, varias conversaciones, respuestas en tiempo real y panel de administración.",
+      reto: "El bot necesitaba información actual sin repetir la misma búsqueda una y otra vez.",
+      solucion:
+        "Le conecté un buscador web opcional y guardo cada resultado durante 24 horas.",
+      imagen: "",
+      enlace: "",
+    },
+    {
+      nombre: "Lobby y Deployer",
+      tecnologias: ["Node.js", "Linux", "systemd", "Tailscale"],
+      descripcion:
+        "Un panel para publicar proyectos en un servidor Linux: recibía un repositorio, lo instalaba y lo dejaba funcionando en una red privada. Ese servidor ya no está activo.",
+      reto: "Instalar un servicio exige permisos de administrador, pero el código de cada proyecto no debía tenerlos.",
+      solucion:
+        "El instalador trabajaba aparte y solo aceptaba pedidos del propio servidor. Los proyectos corrían con un usuario sin privilegios.",
+      imagen: "",
+      enlace: "",
+    },
     {
       nombre: "Melodía para buzzer",
       tecnologias: ["Arduino", "C++"],
@@ -19,28 +74,6 @@ const CONTENIDO = {
       reto: "La primera versión usaba delay(), que detiene todo el programa entre una nota y otra.",
       solucion:
         "Pasé los tiempos a millis() para que la placa siga trabajando mientras suena, y añadí antirrebote al botón.",
-      imagen: "", // por ejemplo "img/buzzer.jpg"
-      enlace: "", // por ejemplo "https://github.com/usuario/buzzer"
-    },
-    {
-      nombre: "Selector de países en Roblox",
-      tecnologias: ["Roblox Studio", "Lua"],
-      descripcion:
-        "Un hub donde cada jugador elige un país en pantalla y aparece en el lugar que le toca.",
-      reto: "Los jugadores no siempre aparecían o se teletransportaban al lugar correcto.",
-      solucion:
-        "Separé el trabajo: la interfaz corre en el cliente con LocalScripts y la aparición la controlan scripts del servidor.",
-      imagen: "",
-      enlace: "",
-    },
-    {
-      nombre: "Entorno local de IA",
-      tecnologias: ["OpenClaw", "Claude CLI", "Windows", "Linux"],
-      descripcion:
-        "Una configuración para trabajar con modelos de IA desde mi propia computadora, en Windows y en Linux.",
-      reto: "En Windows, el programa no encontraba el ejecutable de Claude y fallaba con spawn claude ENOENT.",
-      solucion:
-        "La causa era la extensión: Windows necesita .cmd en lo que se instala con npm. Definí la ruta exacta para cada modelo.",
       imagen: "",
       enlace: "",
     },
@@ -65,7 +98,7 @@ const CONTENIDO = {
   // Llena los que quieras mostrar.
   contacto: {
     correo: "", // "nombre@correo.com"
-    github: "", // "https://github.com/usuario"
+    github: "https://github.com/aduartesperez-tech",
     linkedin: "", // "https://www.linkedin.com/in/usuario"
   },
 };
